@@ -1,0 +1,64 @@
+import bisect
+def id_estudiante(lista_estudiantes, id_buscado):
+    """
+    Nuestra base de datos va estar ubicada en el apartado "Estudiantes" en ella vamos a poder agregar todos los estudiantes que queramos.
+    Pero algo muy importante es que tiene que estar ordenado de mayor a menor por el numero de ID que establezcamos.
+    """
+    izquierda = 0
+    derecha = len(lista_estudiantes) - 1
+
+    while izquierda <= derecha:
+        # Calculamos el punto medio
+        medio = (izquierda + derecha) // 2
+        
+        # Obtenemos el ID y el nombre del estudiante que está en el medio
+        id_actual, nombre_actual = lista_estudiantes[medio]
+
+        # Comparación binaria
+        if id_actual == id_buscado:
+            return nombre_actual  # ¡Lo encontramos!
+        elif id_actual < id_buscado:
+            # Si el ID del medio es menor, buscamos en la mitad derecha
+            izquierda = medio + 1
+        else:
+            # Si el ID del medio es mayor, buscamos en la mitad izquierda
+            derecha = medio - 1
+
+    # Si el while termina, significa que no existe ese ID
+    return None
+
+# BASE DE DATOS DEL COLEGIO (ejemplo con 6 estudiantes)
+# ¡IMPORTANTE! Debe estar ordenada de menor a mayor por ID.
+estudiantes = [
+    (101, "María González"),
+    (205, "José Pérez"),
+    (312, "Lucía Fernández"),
+    (407, "Carlos Ramírez"),
+    (520, "Ana Martínez"),
+    (689, "Luis Torres"),
+    (890, "Luis Juanes"),
+    (908, "José Pérez"),
+    (1013, "Lucía Fernández"),
+    (1409, "Carlos Ramírez"),
+    (2599, "Ana Martínez"),
+    (3690, "Luis Torres"),
+    (4860, "Luis Juanes")
+
+]
+
+# SIMULACIÓN EN LA SECRETARÍA DEL COLEGIO
+print("SISTEMA DE BÚSQUEDA DE ESTUDIANTES")
+print("-------------------------------------")
+
+try:
+    numero_ingresado = int(input("Ingrese el número de matrícula del estudiante: "))
+    
+    nombre_encontrado = id_estudiante(estudiantes, numero_ingresado)
+
+    if nombre_encontrado:
+        print(f" Estudiante encontrado: {nombre_encontrado}")
+    else:
+        print(" Estudiante no encontrado. Por favor, verifique el número ingresado.")
+
+except ValueError:
+    print(" Error: Debe ingresar un número válido.")
